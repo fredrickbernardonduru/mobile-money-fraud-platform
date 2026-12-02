@@ -1,0 +1,6 @@
+simulation:
+  events_per_second: 25
+  fraud_rate: 0.035
+  currencies: ["KES", "UGX", "TZS", "GHS"]
+  channels: ["USSD", "APP", "AGENT_POS", "API"]
+  transaction_types: ["P2P", "CASH_IN", "CASH_OUT", "MERCHANT_PAY", "BILL_PAY"]

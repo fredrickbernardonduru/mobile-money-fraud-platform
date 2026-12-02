@@ -1,0 +1,10 @@
+topics:
+  - name: mobile_money.transactions.raw
+    partitions: 6
+    replication_factor: 1
+  - name: mobile_money.transactions.scored
+    partitions: 6
+    replication_factor: 1
+  - name: mobile_money.transactions.dlq
+    partitions: 3
+    replication_factor: 1

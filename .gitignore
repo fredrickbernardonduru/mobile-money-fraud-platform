@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+
+# Data & Models
+data/
+*.parquet
+*.csv
+*.pkl
+*.joblib
+mlruns/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.DS_Store

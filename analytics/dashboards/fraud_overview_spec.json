@@ -1,0 +1,8 @@
+{
+  "dashboard": "Mobile Money Fraud Operations",
+  "panels": [
+    {"title": "Real-Time Fraud Block Rate", "type": "stat"},
+    {"title": "Fraud Volume by Typology", "type": "bar"},
+    {"title": "P99 Scoring Latency (ms)", "type": "timeseries"}
+  ]
+}

@@ -92,7 +92,7 @@ services:
   # MINIO - S3-Compatible Object Storage
   # ==========================================
   minio:
-    image: minio/minio:latest
+    image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
     container_name: fraud-minio
     profiles: ["lite", "full"]
     ports:

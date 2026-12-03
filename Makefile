@@ -40,7 +40,7 @@ logs:
 	$(COMPOSE) logs -f
 
 config:
-	$(COMPOSE) config
+	$(COMPOSE) --profile $(PROFILE) config
 
 topics:
 	$(COMPOSE) exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic mobile_money.transactions.raw --partitions 3 --replication-factor 1

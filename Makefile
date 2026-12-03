@@ -1,31 +1,62 @@
-.PHONY: help up down simulate test train serve clean
+
+.PHONY: help up down restart ps logs config topics simulate test train serve clean
+
+COMPOSE := docker compose
+PROFILE ?= lite
+PYTHON := python
 
 help:
-	@echo "Mobile Money Fraud Platform - Available Commands:"
-	@echo "  make up        - Start infrastructure services via Docker Compose"
-	@echo "  make down      - Stop infrastructure services"
-	@echo "  make simulate  - Run synthetic transaction & fraud event producer"
-	@echo "  make train     - Run ML training pipeline"
-	@echo "  make serve     - Start real-time FastAPI fraud scoring service"
-	@echo "  make test      - Run unit and integration test suite"
+	@echo "Mobile Money Fraud Detection Platform"
+	@echo ""
+	@echo "Infrastructure:"
+	@echo "  make up          Start infrastructure"
+	@echo "  make up PROFILE=full"
+	@echo "  make down        Stop infrastructure"
+	@echo "  make restart     Restart infrastructure"
+	@echo "  make ps          Show running containers"
+	@echo "  make logs        Follow container logs"
+	@echo "  make config      Validate Compose configuration"
+	@echo "  make topics      Create Kafka topics"
+	@echo ""
+	@echo "Application:"
+	@echo "  make simulate    Start transaction simulator"
+	@echo "  make train       Train fraud model"
+	@echo "  make serve       Start FastAPI"
+	@echo "  make test        Run tests"
 
 up:
-	docker-compose up -d
+	$(COMPOSE) --profile $(PROFILE) up -d
 
 down:
-	docker-compose down
+	$(COMPOSE) down
+
+restart:
+	$(COMPOSE) restart
+
+ps:
+	$(COMPOSE) ps
+
+logs:
+	$(COMPOSE) logs -f
+
+config:
+	$(COMPOSE) config
+
+topics:
+	$(COMPOSE) exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic mobile_money.transactions.raw --partitions 3 --replication-factor 1
+	$(COMPOSE) exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic mobile_money.transactions.dlq --partitions 3 --replication-factor 1
 
 simulate:
-	python -m simulator.producer
+	$(PYTHON) -m simulator.producer
 
 train:
-	python -m ml.training.train
+	$(PYTHON) -m ml.training.train
 
 serve:
-	uvicorn serving.api.main:app --host 0.0.0.0 --port 8000 --reload
+	$(PYTHON) -m uvicorn serving.api.main:app --host 0.0.0.0 --port 8000 --reload
 
 test:
-	pytest tests/ -v
+	$(PYTHON) -m pytest tests/ -v
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
